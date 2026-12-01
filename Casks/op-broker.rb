@@ -9,15 +9,15 @@ cask "op-broker" do
     end
   end
 
-  version "0.1.1"
+  version "0.2.0"
 
   on_macos do
     on_intel do
-      sha256 "0fd683341abe967666c44c1eab9d3a2565b5f3c74af6e7c9d59d65b533f1a6c7"
+      sha256 "dcb54b673c134baa2d77df4435f7584e44f124a4a0cb8ed3a0e59d74497fffda"
       url "https://github.com/sylr/op-broker/releases/download/v#{version}/op-broker_v#{version}_darwin_amd64.tar.gz"
     end
     on_arm do
-      sha256 "f6571e20e365e739391b10de0a995bb7259624c1749f0bf9f792d284c60eab9e"
+      sha256 "281a87fb841347819e54557df5920146a45f89e0a96a3e100161e04b133f88f0"
       url "https://github.com/sylr/op-broker/releases/download/v#{version}/op-broker_v#{version}_darwin_arm64.tar.gz"
     end
   end
