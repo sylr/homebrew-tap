@@ -9,16 +9,16 @@ cask "op-broker" do
     end
   end
 
-  version "0.2.0"
+  version "0.3.0"
 
   on_macos do
-    on_intel do
-      sha256 "dcb54b673c134baa2d77df4435f7584e44f124a4a0cb8ed3a0e59d74497fffda"
-      url "https://github.com/sylr/op-broker/releases/download/v#{version}/op-broker_v#{version}_darwin_amd64.tar.gz"
-    end
     on_arm do
-      sha256 "281a87fb841347819e54557df5920146a45f89e0a96a3e100161e04b133f88f0"
+      sha256 "560f16355f78d9671c9defdd401ef42abcb8bc329b68ce293c3af1a0a22b7151"
       url "https://github.com/sylr/op-broker/releases/download/v#{version}/op-broker_v#{version}_darwin_arm64.tar.gz"
+    end
+    on_intel do
+      sha256 "1ea4b36061d6ae13856a1fd08d7543c3ed7f22fd39f3a278440a401ba8c94ed5"
+      url "https://github.com/sylr/op-broker/releases/download/v#{version}/op-broker_v#{version}_darwin_amd64.tar.gz"
     end
   end
 
@@ -29,14 +29,15 @@ cask "op-broker" do
   livecheck do
     skip "Auto-generated on release."
   end
+  depends_on :macos
 
   binary "opb"
   binary "opbd"
   bash_completion "completions/opb.bash"
-  fish_completion "completions/opb.fish"
   zsh_completion "completions/_opb"
+  fish_completion "completions/opb.fish"
 
-  # No zap stanza required
+  zap :not_required
 
   caveats <<~EOS
     opbd must run as a LaunchAgent in your GUI session (1Password desktop-app
